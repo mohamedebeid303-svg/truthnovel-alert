@@ -35,9 +35,14 @@ export default {
       }
       return new Response("OK");
     } catch (error) {
-      console.error("SANDRONE WORKER ERROR:", error);
-      return new Response("OK");
-    }
+  console.error("SANDRONE WORKER ERROR:", {
+    name: error?.name,
+    message: error?.message || String(error),
+    stack: error?.stack
+  });
+
+  return new Response("OK");
+}
   }
 };
 
